@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[intlimits]{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{bbm}
+\usepackage{mathrsfs}
+\usepackage{hyperref}
+\usepackage{faktor}
+\usepackage{cancel}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage[english]{babel}
+
+\title{Theory}
+\author{}
+\date{December 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduction}
+Draft for the theory and derivation of formulas, as a theoretical
+reference for us and for the report. In particular,
+\begin{enumerate}
+    \item Path integral: from equilibrium averages in
+    quantum thermodynamics to the "discretized" path integral,
+    using Trotterization and resolutions of the identity (reference:
+    Thijssen)
+    \item Parameter tuning (reference: partly Westbroek, but
+    I think we need more): I don't know yet, references often say
+    to tune the parameters to get an acceptance rate of $\simeq 50\%$,
+    I don't know if anything else is needed
+    \item Extraction of observables:
+    \begin{enumerate}
+    \item[-] ground state energy and wavefunction (references:
+    Thijssen, Westbroek): for the energy, compute the MC average
+    of the energy or use the virial formula; for the wavefunction,
+    make a histogram of the MC positions
+    \item[-] excited state energies and wavefunctions (reference:
+    Jirari): using MC we compute the correlation matrix of a
+    family of observables (e.g. $X^i$); its eigenvalues are
+    functions of the energy gaps, and its eigenvectors are
+    proportional to the wavefunctions
+    \end{enumerate}
+\end{enumerate}
+
+\section{Path integral}
+
+\end{document}
