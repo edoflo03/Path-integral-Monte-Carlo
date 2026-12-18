@@ -1,0 +1,17 @@
+OSCILLATORE ARMONICO 1D
+I PDF condivisibili possono essere aggiunti in questa cartella.
+
+1. J. Thijssen, Computational Physics, 2a ed., Cambridge University Press (2007), cap. 12, §12.4.
+Metodo PIMC, QHO e successiva applicazione all'idrogeno (osservabili: solo ground state energy).
+https://doi.org/10.1017/CBO9781139171397.014
+https://compphys.quantumtinkerer.tudelft.nl/downloads/Thijssen_Chapter12_Quantum_Monte_Carlo.pdf#page=28
+
+2. M. J. E. Westbroek et al., User's guide to Monte Carlo methods for evaluating path integrals, Am. J. Phys. 86, 293–304 (2018).
+Metropolis, autocorrelazione, jackknife e correlatori (osservabili: livelli energetici, ground state wfc). Sezioni III–V, VII e appendici I–J.
+https://doi.org/10.1119/1.5024926
+https://arxiv.org/pdf/1712.08508
+
+3. H. Jirari et al., Monte Carlo Hamiltonian, Phys. Lett. A 258, 6–14 (1999).
+Metodo scelto per spettro e autofunzioni (osservabili: livelli energetici e eigenfunctions). Sezioni 2, 3 e 4.2, figura 3.
+https://doi.org/10.1016/S0375-9601(99)00304-7
+https://arxiv.org/pdf/quant-ph/9905059
