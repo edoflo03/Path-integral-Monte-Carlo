@@ -10,6 +10,7 @@
 \usepackage{mathrsfs}
 \usepackage{hyperref}
 \usepackage{faktor}
+\usepackage{braket}
 \usepackage{cancel}
 \usepackage{mathtools}
 \usepackage{enumitem}
@@ -50,5 +51,62 @@ reference for us and for the report. In particular,
 \end{enumerate}
 
 \section{Path integral}
+In this section we follow the derivation done in [REFERENCE].\par
+In quantum thermodynamics we are interested in calculating average values of observables at thermal equilibrium, that is, 
+\begin{equation}\label{averageobsformula}
+<O>=\text{Tr}(O\rho_{\beta})=
+\frac{
+\text{Tr}(O e^{-\beta H})
+}{Z}
+\end{equation}
+where $Z=\text{Tr}( e^{-\beta H})$ is the partition function.\par Let us work on $Z$. If the Hamiltonian is 
+\[
+H=\sum_{k=1}^n H_k,
+\] 
+then it holds (Lie-Trotter-Suzuki formula, [REFERENCE])
+\begin{equation}\label{Trotterformula}
+e^{-\beta H}
+\simeq (e^{-\frac{\beta}{M}H_1}\dots e^{-\frac{\beta}{M}H_n})^M
+\end{equation}
+for any $M$ big enough. Let us suppose for simplicity we are working with one particle in one dimension (but the result can be straightforwardly generalized), so that the Hamiltonian is of the form 
+\[
+H=\frac{P^2}{2m}+V(X).
+\]
+Then using \autoref{Trotterformula} and inserting $2M-1$ resolutions of the identity we can expand
+\begin{align*}
+Z=\text{Tr}(e^{-\beta H})\simeq&
+\int dx_0 dx_1\dots dx_{M-1} dp_1\dots dp_M \\
+&\times\bra{x_0} e^{-\Delta\tau \frac{P^2}{2m}}\ket{p_1}{\bra p_1}e^{-\Delta\tau V(X)}\ket{x_1}\dots\\
+&\times \bra{x_{M-1}} e^{-\Delta\tau \frac{P^2}{2m}}\ket{p_M}\bra{p_M}e^{-\Delta\tau V(X)}\ket{x_0},
+\end{align*}
+where $\Delta \tau=\beta/M$. The integral in the momenta can be easily computed, using
+\begin{align*}
+    &\int dp\, \bra{x}e^{-\Delta \tau \frac{P^2}{2m}}\ket{p}
+    \bra{p}e^{-\Delta \tau V(X)}\ket{x'}\\
+    &=\int dp\, e^{-\Delta \tau \frac{p^2}{2m}}
+    e^{-\Delta \tau V(x')}\braket{x|p}\braket{p|x'}\\
+    &=\frac{e^{-\Delta \tau V(x')}}{2\pi\hbar}
+    \int dp\, e^{-\frac{\Delta \tau}{2m}p^2+
+    \frac{i}{\hbar}p(x-x')}\\
+    &=\frac{e^{-\Delta \tau V(x')}}{2\pi\hbar}
+    \sqrt{\frac{2\pi m}{\Delta \tau}}
+    e^{-\frac{m(x-x')^2}{2\hbar^2\Delta \tau}}\\
+    &=\sqrt{\frac{m}{2\pi\hbar^2\Delta \tau}}
+    \exp\left\{-\Delta \tau\left[
+    \frac{m}{2\hbar^2}\left(\frac{x-x'}{\Delta \tau}\right)^2
+    +V(x')\right]\right\}.
+\end{align*}
+Hence, up to an irrelevant constant which simplifies in the average value formula \ref{averageobsformula}, we arrive to 
+\begin{equation}\label{partitionfunction}
+    Z\propto \int dx_0 dx_1\dots dx_{M-1} e^{-\Delta\tau S_E[x_0,\dots,x_{M-1}]}
+\end{equation}
+where 
+\begin{equation}
+S_E[x_0,\dots,x_{M-1}]=
+\sum_{i=0}^{M-1}\left[
+\frac{m}{2\hbar^2}\left(\frac{x_{i+1}-x_i}{\Delta \tau}\right)^2+V(x_i)
+\right]
+\end{equation}
+is the Euclidean action. Notice that the trace imposes periodic conditions on the paths: $x_M\equiv x_0$. Usually at this point the limit $M\to\infty$ is taken, which results in the usual continuous path integral, but for Monte Carlo we need to use the discretized form \ref{partitionfunction}: we notice indeed that \autoref{partitionfunction} is the usual statistical-mechanics partition function, with weights $exp(-\Delta\tau S_E/\hbar)$, hence it is suitable for the computational methods we've seen with the Ising model.
 
 \end{document}
