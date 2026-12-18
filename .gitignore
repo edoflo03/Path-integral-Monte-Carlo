@@ -1,0 +1,35 @@
+# Python e Numba
+__pycache__/
+*.pyc
+*.pyo
+*.nbc
+*.nbi
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex.gz(busy)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.lof
+*.lot
+
+# Windows e macOS
+Thumbs.db
+.DS_Store
