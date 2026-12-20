@@ -66,16 +66,16 @@ for any $M$ large enough. Let us suppose for simplicity we are working with one 
 \[
 H = \frac{P^2}{2m} + V(X).
 \]
-Then using \autoref{Trotterformula} and inserting $2M$ resolutions of the identity (taking the trace in the position basis) we can expand
+Then using \autoref{Trotterformula} and inserting $M-1$ resolutions of the identity (taking the trace in the position basis) we can expand
 \begin{align*}
 Z = \operatorname{Tr}(e^{-\beta H}) \simeq{} &
-\int dx_0 dx_1\dots dx_{M-1} dp_1\dots dp_M \\
-&\times \bra{x_0} e^{-\Delta\tau \frac{P^2}{2m}}\ket{p_1}\bra{p_1}e^{-\Delta\tau V(X)}\ket{x_1}\dots\\
-&\times \bra{x_{M-1}} e^{-\Delta\tau \frac{P^2}{2m}}\ket{p_M}\bra{p_M}e^{-\Delta\tau V(X)}\ket{x_0},
+\int dx_0 dx_1\dots dx_{M-1}\bra{x_0} e^{-\Delta\tau \frac{P^2}{2m}}e^{-\Delta\tau V(X)}\ket{x_1}\dots\\
+&\times \bra{x_{M-1}} e^{-\Delta\tau \frac{P^2}{2m}}e^{-\Delta\tau V(X)}\ket{x_0},
 \end{align*}
-where $\Delta \tau = \beta/M$. The integral in the momenta can be easily computed, using
+where $\Delta \tau = \beta/M$. The propagator can be easily computed, by inserting a resolution of the identity in momentum:
 \begin{align*}
-    &\int dp\, \bra{x}e^{-\Delta \tau \frac{P^2}{2m}}\ket{p}
+    \bra{x} e^{-\Delta\tau \frac{P^2}{2m}}e^{-\Delta\tau V(X)}\ket{x'}&=
+    \int dp\, \bra{x}e^{-\Delta \tau \frac{P^2}{2m}}\ket{p}
     \bra{p}e^{-\Delta \tau V(X)}\ket{x'}\\
     &=\int dp\, e^{-\Delta \tau \frac{p^2}{2m}}
     e^{-\Delta \tau V(x')}\braket{x|p}\braket{p|x'}\\
@@ -104,7 +104,16 @@ S_E[x_0,\dots,x_{M-1}] =
 is the discretized Euclidean action. Notice that the trace imposes periodic boundary conditions on the paths: $x_M \equiv x_0$. Usually at this point the limit $M\to\infty$ is taken, which results in the usual continuous path integral, but for Monte Carlo we need to use the discretized form \eqref{partitionfunction}: we notice indeed that \autoref{partitionfunction} has the form of a classical statistical-mechanics partition function with weights $\exp(-\Delta\tau S_E)$, hence it is suitable for the computational methods we have seen with the Ising model \cite{Thijssen2007,Westbroek2018}.\par
 The derivation was done for $Z = \operatorname{Tr}(e^{-\beta H})$, but an analogous one can be done for $\operatorname{Tr}(Oe^{-\beta H})$. Using the cyclic property of the trace, we can average over the insertion of $O$ at each of the $M$ slices of the Trotter expansion \eqref{Trotterformula}:
 \begin{align*}
-\operatorname{Tr}(O e^{-\beta H}) &\simeq \frac{1}{M}\sum_{k=0}^{M-1} \int dx_0\dots dx_{M-1}\, \bra{x_k} O e^{-\Delta\tau H} \ket{x_{k+1}} \prod_{j\neq k} \bra{x_j} e^{-\Delta\tau H} \ket{x_{j+1}}.
+\operatorname{Tr}(O e^{-\beta H})
+&=\frac{1}{M}\sum_{k=0}^{M-1}\operatorname{Tr}(O e^{-\beta H})\simeq \frac{1}{M}\sum_{k=0}^{M-1}\operatorname{Tr}
+\left[O \left(e^{-\frac{\beta}{M}H_1}\dots e^{-\frac{\beta}{M}H_r}\right)^M\right]\\
+&= \frac{1}{M}\sum_{k=0}^{M-1}\operatorname{Tr}
+\left[
+    \left(e^{-\frac{\beta}{M}H_1}\dots e^{-\frac{\beta}{M}H_r}\right)^k
+    O 
+    \left(e^{-\frac{\beta}{M}H_1}\dots e^{-\frac{\beta}{M}H_r}\right)^{M-k}
+\right]\\
+&= \frac{1}{M}\sum_{k=0}^{M-1} \int dx_0\dots dx_{M-1}\, \bra{x_k} O e^{-\Delta\tau H} \ket{x_{k+1}} \prod_{j\neq k} \bra{x_j} e^{-\Delta\tau H} \ket{x_{j+1}}.
 \end{align*}
 Then the factor $\bra{x_k} O e^{-\Delta\tau H} \ket{x_{k+1}}$ can be evaluated by inserting suitable resolutions of the identity, and can be written as
 \[
