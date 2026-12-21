@@ -177,51 +177,61 @@ The problem with \autoref{formula H 1} is that it is subject to large statistica
 \subsection{Excited states}
 So far we know how to obtain the ground state's energy and wavefunction. Now let us see how to extract information about the excited states. For this derivation we adapt the variational correlation-matrix approach of Ref.~\cite{?,?}.\par
 Schematically, the procedure involves solving a generalized eigenvalue problem for the imaginary-time correlation matrix of a chosen set of observables, so that the generalized eigenvalues yield the energy gaps and the generalized eigenvectors yield the expansion coefficients of the excited states' wavefunctions. Let us see it in detail.\par
-Suppose we have a non-degenerate spectrum $E_0<E_1<\dots$, and suppose we want to estimate the first $N$ eigenvalues and eigenvectors. Let us consider a set of operators $\{O_i\}_{i=0}^{N-1}$ such that the vectors $\psi^{(n)}\in \mathbb{C}^N$ ($n=0,\dots,N-1)$ are linearly independent, where $\psi^{(n)}\in \mathbb{C}^N$ is defined by
+Suppose we have a non-degenerate spectrum $E_0<E_1<\dots$. Let us consider a set of operators $\{O_i\}_{i=0}^{r-1}$ such that the vectors $\{\psi^{(n)}\}_{n=0}^{r-1}\subset\mathbb{C}^r$ are linearly independent, where
 \begin{equation*}
 \psi_i^{(n)}:=\braket{0|O_i^\dagger|n}.
-\end{equation*} 
+\end{equation*}
 For any operator $A$, let $A(t) := e^{t H/\hbar} A e^{-t H/\hbar}$ denote its imaginary-time Heisenberg picture (note that $(O_i^\dagger)(t) = e^{t H/\hbar} O_i^\dagger e^{-t H/\hbar}$). For $t_1 \ge t_2$, let us define the imaginary-time correlation matrix
 \begin{equation}\label{correlation matrix def}
 C_{ij}(t_1 - t_2) := 
 \braket{0 | (O_i^\dagger)(t_1) O_j(t_2) | 0}=
 \braket{0|O_i^\dagger e^{-\frac{H-E_0}{\hbar}(t_1-t_2)}O_j|0}.
 \end{equation}
-Setting $t := t_1 - t_2 \ge 0$ and inserting the completeness relation $\sum_n \ket{n}\bra{n} = \mathbb{I}$ in the energy eigenbasis, we can expand
-\begin{equation}\label{expansion corr matrix}
-C_{ij}(t)= \sum_{n=0}^\infty e^{-(E_n - E_0)t/\hbar} \braket{0 | O_i^\dagger | n} \braket{n | O_j | 0}.
-\end{equation}
-Notice that at $t = 0$ we obtain the overlap matrix of the states $\{O_i\ket{0}\}_{i=0}^{N-1}$:
+Notice that for $t_1 = t_2$ we obtain the overlap matrix of the states $\{O_i\ket{0}\}_{i=0}^{r-1}$:
 \[
 C_{ij}(0) = \braket{0 | O_i^\dagger O_j | 0} .
 \]
-Since in general the states $\{O_i\ket{0}\}_{i=0}^{N-1}$ are not orthonormal, $C(0) \neq \mathbb{I}$.\par
-Now, let us suppose that in \autoref{expansion corr matrix} only the first $N$ energy eigenvectors contribute, that is,
+Since in general the states $\{O_i\ket{0}\}_{i=0}^{r-1}$ are not orthonormal, $C(0) \neq \mathbb{I}$.\par
+Setting $t := t_1 - t_2 \ge 0$ and inserting in \autoref{correlation matrix def} the completeness relation $\sum_n \ket{n}\bra{n} = \mathbb{I}$ in the energy eigenbasis, we can expand
+\begin{equation}\label{expansion corr matrix}
+C_{ij}(t)= \sum_{n=0}^\infty e^{-(E_n - E_0)t/\hbar} \braket{0 | O_i^\dagger | n} \braket{n | O_j | 0}=
+\sum_{n=0}^\infty e^{-(E_n - E_0)t/\hbar}\psi^{(n)}_i{\psi^{(n)}_j}^*.
+\end{equation}\par
+Now, let us consider the truncated correlation matrix
 \begin{equation*}
-C_{ij}(t)=C_{ij}^0(t)= \sum_{n=0}^{N-1} e^{-(E_n - E_0)t/\hbar} \braket{0 | O_i^\dagger | n} \braket{n | O_j | 0},
+C_{ij}^0(t)= \sum_{n=0}^{r-1} e^{-(E_n - E_0)t/\hbar} \psi^{(n)}_i{\psi^{(n)}_j}^*,
 \end{equation*}
-i.e. in matricial form
+i.e. in matrix form
 \begin{equation}\label{matrix C(t)}
-C^0(t)=\sum_{n=0}^{N-1} e^{-(E_n - E_0)t/\hbar}\psi^{(n)}{\psi^{(n)}}^\dagger.
+C^0(t)=\sum_{n=0}^{r-1} e^{-(E_n - E_0)t/\hbar}\psi^{(n)}{\psi^{(n)}}^\dagger.
 \end{equation}
-Notice that this is not the spectral decomposition of $C(t)$, because the vectors $\psi^{(n)}$ are not orthogonal in general. Though, let us define the dual basis $\{u^{(n)}\}_{n=0}^{N-1}\subset \mathbb{C}^N$ of the basis $\{\psi^{(n)}\}_{n=0}^{N-1}$, that is, 
+Notice that this is not the spectral decomposition of $C^0(t)$, because the vectors $\psi^{(n)}\in\mathbb{C}^r$, although linearly independent, are not orthogonal in general. However, let us define the dual basis $\{u^{(n)}\}_{n=0}^{r-1}\subset \mathbb{C}^r$ of the basis $\{\psi^{(n)}\}_{n=0}^{r-1}$, that is, 
 \begin{equation}\label{dual basis}
-{\psi^{(n)}}^\dagger u^{(n)}=\delta_{nm}.
+{\psi^{(m)}}^\dagger u^{(n)}=\delta_{nm}.
 \end{equation}
 Then \autoref{matrix C(t)} and \autoref{dual basis} imply that the following generalized eigenvalue problem (GEVP)
 \begin{equation}\label{GEVP}
-C^0(t)v^{(n)}(t,t_0)=\lambda^{(n)}(t,t_0)C^0(t_0)v^{(n)}(t,t_0)
+C^0(t)v_0^{(n)}=\lambda_0^{(n)}(t,t_0)C^0(t_0)v_0^{(n)}
 \end{equation}
 is solved by
 \begin{equation*}
-    \lambda^{(n)}(t,t_0)=e^{-(E_n-E_0)(t-t_0)/\hbar},\qquad
-    v^{(n)}(t,t_0)\propto u^{(n)}.
+    \lambda_0^{(n)}(t,t_0)=e^{-(E_n-E_0)(t-t_0)/\hbar},\qquad
+    v_0^{(n)}\propto u^{(n)}.
 \end{equation*} 
-Indeed, ... and
+Indeed, multiplying \autoref{matrix C(t)} on the right by $u^{(n)}$ and using \autoref{dual basis} give us
 \begin{equation*}
-\psi^{(n)}=e^{+(E_n-E_0)t_0/\hbar}C^0(t_0)u^{(n)}.
+C^0(t)u^{(n)}=e^{-(E_n-E_0)t/\hbar}\psi^{(n)}=
+e^{-(E_n-E_0)(t-t_0)/\hbar}C^0(t_0)u^{(n)}.
 \end{equation*}
-
+Therefore the generalized eigenvalues $\lambda_0^{(n)}$ provide us with the first $r$ energy gaps. Furthermore, notice that 
+\begin{equation}
+\braket{m|\sum_{i=0}^{r-1}u_i^{(n)}O_i|0}=\sum_{i=0}^{r-1}u_i^{(n)}{\psi_i^{(m)}}^*={\psi^{(m)}}^\dagger u^{(n)}=\delta_{nm},
+\end{equation}
+which means that 
+\begin{equation*}
+\sum_{i=0}^{r-1}u_i^{(n)}O_i\ket{0}=\ket{n},
+\end{equation*}
+hence the generalized eigenvectors $u^{(n)}$ provide us with the first $r$ energy eigenstates.
 
 \bibliographystyle{unsrt}
 \bibliography{references}
