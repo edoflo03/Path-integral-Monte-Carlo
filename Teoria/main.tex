@@ -175,54 +175,206 @@ The problem with \autoref{formula H 1} is that it is subject to large statistica
 \end{equation}\par
 
 \subsection{Excited states}
-So far we know how to obtain the ground state's energy and wavefunction. Now let us see how to extract information about the excited states. For this derivation we adapt the variational correlation-matrix approach of Ref.~\cite{?,?}.\par
-Schematically, the procedure involves solving a generalized eigenvalue problem for the imaginary-time correlation matrix of a chosen set of observables, so that the generalized eigenvalues yield the energy gaps and the generalized eigenvectors yield the expansion coefficients of the excited states' wavefunctions. Let us see it in detail.\par
-Suppose we have a non-degenerate spectrum $E_0<E_1<\dots$, and suppose we want to estimate the first $N$ eigenvalues and eigenvectors. Let us consider a set of operators $\{O_i\}_{i=0}^{N-1}$ such that the vectors $\psi^{(n)}\in \mathbb{C}^N$ ($n=0,\dots,N-1)$ are linearly independent, where $\psi^{(n)}\in \mathbb{C}^N$ is defined by
+
+So far we know how to obtain the ground state's energy and wavefunction. Now let us see how to extract information about the excited states. For this derivation we adapt the variational correlation-matrix approach of Refs.~\cite{LuscherWolff1990,Blossier2009}.\par
+
+Schematically, the procedure involves solving a generalized eigenvalue problem for the imaginary-time correlation matrix of a chosen set of observables, so that the generalized eigenvalues yield the energy gaps and the generalized eigenvectors allow us to reconstruct the excited states' wavefunctions. Let us see it in detail.\par
+
+Suppose we have a discrete, non-degenerate spectrum $E_0<E_1<\dots$. Let us consider a set of operators $\{O_i\}_{i=1}^{r}$ such that
+\begin{equation}\label{equality spans}
+\operatorname{span}\{O_i\ket{0}\}_{i=1}^r
+=
+\operatorname{span}\{\ket{n}\}_{n=1}^r,
+\end{equation}
+where $\{\ket{n}\}_{n=1}^r$ are the first $r$ excited energy eigenstates. Since the spans are equal, we can expand
 \begin{equation*}
-\psi_i^{(n)}:=\braket{0|O_i^\dagger|n}.
-\end{equation*} 
-For any operator $A$, let $A(t) := e^{t H/\hbar} A e^{-t H/\hbar}$ denote its imaginary-time Heisenberg picture (note that $(O_i^\dagger)(t) = e^{t H/\hbar} O_i^\dagger e^{-t H/\hbar}$). For $t_1 \ge t_2$, let us define the imaginary-time correlation matrix
+\ket{n}=\sum_{i=1}^r u_i^{(n)}O_i\ket{0}
+\end{equation*}
+for every $n=1,\dots,r$. We now want a procedure to find the expansion coefficients $u_i^{(n)}$. Notice that if the states $O_i\ket{0}$ were orthonormal, then we would simply have $u_i^{(n)}=\braket{0|O_i^\dagger|n}$. However, it is more convenient to continue working without assuming orthonormality. Also notice that from the orthonormality of the energy eigenstates it follows that
+\begin{equation}\label{dual basis condition}
+\delta_{nm}=\braket{n|m}
+=\sum_{i=1}^r{u_i^{(n)}}^*\braket{0|O_i^\dagger|m}
+={u^{(n)}}^\dagger \psi^{(m)},
+\end{equation}
+where we have defined $\psi_i^{(n)}:=\braket{0|O_i^\dagger|n}$. In particular, this means that the vectors $\{u^{(n)}\}_{n=1}^r$ form the dual basis of $\{\psi^{(n)}\}_{n=1}^r$.\par
+
+For $t:=t_1-t_2\geq0$, let us define the imaginary-time correlation matrix
 \begin{equation}\label{correlation matrix def}
-C_{ij}(t_1 - t_2) := 
-\braket{0 | (O_i^\dagger)(t_1) O_j(t_2) | 0}=
-\braket{0|O_i^\dagger e^{-\frac{H-E_0}{\hbar}(t_1-t_2)}O_j|0}.
+C_{ij}(t):=
+\braket{0|(O_i^\dagger)(t_1)O_j(t_2)|0}
+=
+\braket{0|O_i^\dagger e^{-\frac{H-E_0}{\hbar}t}O_j|0},
 \end{equation}
-Setting $t := t_1 - t_2 \ge 0$ and inserting the completeness relation $\sum_n \ket{n}\bra{n} = \mathbb{I}$ in the energy eigenbasis, we can expand
+where $A(t):=e^{tH/\hbar}Ae^{-tH/\hbar}$ denotes the imaginary-time Heisenberg picture of the operator $A$. Notice that $C(t)$ is positive definite, since it is the Gram matrix of the linearly independent vectors $\{e^{-(H-E_0)t/(2\hbar)}O_i\ket{0}\}_{i=1}^r$. In particular, $C(t)$ is Hermitian and invertible. Inserting in \autoref{correlation matrix def} the completeness relation $\sum_{n=0}^\infty\ket{n}\bra{n}=\mathbb{I}$ in the energy eigenbasis, we can expand
 \begin{equation}\label{expansion corr matrix}
-C_{ij}(t)= \sum_{n=0}^\infty e^{-(E_n - E_0)t/\hbar} \braket{0 | O_i^\dagger | n} \braket{n | O_j | 0}.
+\begin{aligned}
+C_{ij}(t)
+&=\sum_{n=0}^\infty e^{-(E_n-E_0)t/\hbar}
+\braket{0|O_i^\dagger|n}\braket{n|O_j|0}\\
+&\overset{*}{=}\sum_{n=1}^r e^{-(E_n-E_0)t/\hbar}
+\psi_i^{(n)}{\psi_j^{(n)}}^*,
+\end{aligned}
 \end{equation}
-Notice that at $t = 0$ we obtain the overlap matrix of the states $\{O_i\ket{0}\}_{i=0}^{N-1}$:
-\[
-C_{ij}(0) = \braket{0 | O_i^\dagger O_j | 0} .
-\]
-Since in general the states $\{O_i\ket{0}\}_{i=0}^{N-1}$ are not orthonormal, $C(0) \neq \mathbb{I}$.\par
-Now, let us suppose that in \autoref{expansion corr matrix} only the first $N$ energy eigenvectors contribute, that is,
-\begin{equation*}
-C_{ij}(t)=C_{ij}^0(t)= \sum_{n=0}^{N-1} e^{-(E_n - E_0)t/\hbar} \braket{0 | O_i^\dagger | n} \braket{n | O_j | 0},
-\end{equation*}
-i.e. in matricial form
-\begin{equation}\label{matrix C(t)}
-C^0(t)=\sum_{n=0}^{N-1} e^{-(E_n - E_0)t/\hbar}\psi^{(n)}{\psi^{(n)}}^\dagger.
-\end{equation}
-Notice that this is not the spectral decomposition of $C(t)$, because the vectors $\psi^{(n)}$ are not orthogonal in general. Though, let us define the dual basis $\{u^{(n)}\}_{n=0}^{N-1}\subset \mathbb{C}^N$ of the basis $\{\psi^{(n)}\}_{n=0}^{N-1}$, that is, 
-\begin{equation}\label{dual basis}
-{\psi^{(n)}}^\dagger u^{(n)}=\delta_{nm}.
-\end{equation}
-Then \autoref{matrix C(t)} and \autoref{dual basis} imply that the following generalized eigenvalue problem (GEVP)
+where in $(*)$ we have used \autoref{equality spans}, which implies $\braket{0|O_i^\dagger|m}=0$ for $m=0$ and $m>r$. Then \autoref{dual basis condition} implies that the vectors $u^{(n)}$ solve the following generalized eigenvalue problem (GEVP) for $t>t_0\geq0$:
 \begin{equation}\label{GEVP}
-C^0(t)v^{(n)}(t,t_0)=\lambda^{(n)}(t,t_0)C^0(t_0)v^{(n)}(t,t_0)
+C(t)v^{(n)}=\lambda^{(n)}(t,t_0)C(t_0)v^{(n)},
 \end{equation}
-is solved by
+with
 \begin{equation*}
-    \lambda^{(n)}(t,t_0)=e^{-(E_n-E_0)(t-t_0)/\hbar},\qquad
-    v^{(n)}(t,t_0)\propto u^{(n)}.
-\end{equation*} 
-Indeed, ... and
+\lambda^{(n)}(t,t_0)=e^{-(E_n-E_0)(t-t_0)/\hbar}.
+\end{equation*}
+Indeed,
 \begin{equation*}
-\psi^{(n)}=e^{+(E_n-E_0)t_0/\hbar}C^0(t_0)u^{(n)}.
+C(t)u^{(n)}
+=e^{-(E_n-E_0)t/\hbar}\psi^{(n)}
+=e^{-(E_n-E_0)(t-t_0)/\hbar}C(t_0)u^{(n)}.
+\end{equation*}
+Note that in the large $\beta$ limit and at fixed $t$, the matrix elements $C_{ij}(t)$ are given by the thermal averages of $(O_i^\dagger)(t_1)O_j(t_2)$, because $\rho_\beta\simeq\ket{0}\bra{0}$ for $\beta(E_1-E_0)\gg1$, and are thus obtainable from our numerical simulation.\par
+
+In conclusion, solving the GEVP \eqref{GEVP} (which is a pretty straightforward task, doable with existing linear algebra libraries) enables us to find the first $r$ energy gaps and eigenstates. Notice that the generalized eigenvectors are defined up to a multiplicative constant, which is fixed up to an overall phase by the normalization condition
+\begin{equation*}
+{u^{(n)}}^\dagger C(0)u^{(n)}=1.
 \end{equation*}
 
+However, our derivation relies upon a crucial assumption, \autoref{equality spans}: we are assuming we are able to find operators $O_i$ which, acting on the ground state, generate the same span as the unknown energy eigenstates we want to find! This is, of course, really difficult a priori. Let us now use less restrictive assumptions. Let us assume that the operators $O_i$ have vanishing vacuum expectation values, $\braket{0|O_i|0}=0$ (which can always be achieved by shifting $O_i\mapsto O_i-\braket{0|O_i|0}\mathbb{I}$), and that
+\begin{equation}\label{equality projected spans}
+\operatorname{span}\{P_rO_i\ket{0}\}_{i=1}^r
+=
+\operatorname{span}\{\ket{n}\}_{n=1}^r,
+\end{equation}
+where $P_r=\sum_{n=1}^r\ket{n}\bra{n}$ is the projector onto the first $r$ excited energy eigenstates. Then, we can expand
+\begin{equation*}
+\ket{n}=\sum_{i=1}^r u_i^{(n)}P_rO_i\ket{0}
+\end{equation*}
+for $n=1,\dots,r$. As before, for $n,m=1,\dots,r$ it holds that
+\begin{equation*}
+{\psi^{(n)}}^\dagger u^{(m)}=\delta_{nm},
+\end{equation*}
+since $\braket{0|O_i^\dagger P_r|n}=\braket{0|O_i^\dagger|n}=\psi_i^{(n)}$ for $n=1,\dots,r$. However, unlike before, for $m>r$ the overlaps $\psi_i^{(m)}$ and the scalar products ${\psi^{(m)}}^\dagger u^{(n)}$ ($n=1,\dots,r$) are no longer necessarily zero. This means that the states we can create are in general not exactly the eigenstates we are looking for:
+\begin{align*}
+\sum_{i=1}^r u_i^{(n)}O_i\ket{0}
+&=\sum_{m=0}^\infty\sum_{i=1}^r
+u_i^{(n)}\braket{m|O_i|0}\ket{m}\\
+&=\sum_{m=1}^\infty
+{\psi^{(m)}}^\dagger u^{(n)}\ket{m}\\
+&=\ket{n}+\sum_{m=r+1}^{\infty}
+c_m^{(n)}\ket{m},
+\end{align*}
+where $c_m^{(n)}={\psi^{(m)}}^\dagger u^{(n)}$. Therefore, even if we knew the exact coefficients $u_i^{(n)}$, we would still have contributions from higher energy eigenstates. However, these contributions can be exponentially suppressed by imaginary-time evolution:
+\begin{equation*}
+e^{-(H-E_n)s/\hbar}
+\sum_{i=1}^r u_i^{(n)}O_i\ket{0}
+=
+\ket{n}+\sum_{m=r+1}^{\infty}
+c_m^{(n)}e^{-(E_m-E_n)s/\hbar}\ket{m}
+\xrightarrow{s\to\infty}\ket{n}.
+\end{equation*}
+The correlation matrix also receives contributions from higher energy eigenstates. Let us split
+\begin{align*}
+C(t)
+&=\sum_{n=1}^r e^{-(E_n-E_0)t/\hbar}
+\psi^{(n)}{\psi^{(n)}}^\dagger
++
+\sum_{n=r+1}^\infty e^{-(E_n-E_0)t/\hbar}
+\psi^{(n)}{\psi^{(n)}}^\dagger\\
+&=C^0(t)+C^1(t).
+\end{align*}
+Then the expansion coefficient vectors $u^{(n)}$ satisfy the GEVP
+\begin{equation*}
+C^0(t)v_0^{(n)}
+=\lambda_0^{(n)}(t,t_0)C^0(t_0)v_0^{(n)},
+\end{equation*}
+with
+\begin{equation*}
+\lambda_0^{(n)}(t,t_0)
+=e^{-(E_n-E_0)(t-t_0)/\hbar},
+\end{equation*}
+and the normalization condition is now
+\begin{equation*}
+{u^{(n)}}^\dagger C^0(0)u^{(n)}=1.
+\end{equation*}
+However, the problem is that what is physically obtainable is $C(t)$, not $C^0(t)$! Therefore, what we actually obtain are the generalized eigenvalues and eigenvectors $\lambda^{(n)}(t,t_0)$ and $v^{(n)}(t,t_0)$, which solve the GEVP
+\begin{equation*}
+C(t)v^{(n)}(t,t_0)
+=\lambda^{(n)}(t,t_0)C(t_0)v^{(n)}(t,t_0),
+\end{equation*}
+and which include contamination from higher energy eigenstates. This contamination actually turns out to be exponentially suppressed in the effective energy gaps and eigenstates at large imaginary times \cite{LuscherWolff1990,Blossier2009}. Indeed, following \cite{Blossier2009}, let us define the effective energy gaps
+\begin{equation*}
+\Delta E_n^{\text{eff}}(t,t_0)
+=-\frac{\hbar}{a}
+\log\left[
+\frac{\lambda^{(n)}(t+a,t_0)}
+{\lambda^{(n)}(t,t_0)}
+\right],
+\end{equation*}
+where $a$ is the imaginary-time lattice spacing, and the effective energy eigenstates
+\begin{equation*}
+\ket{\tilde{n}(t,t_0)}
+=
+R_n(t,t_0)e^{-(H-E_0)t/\hbar}
+\sum_{i=1}^{r}v_i^{(n)}(t,t_0)O_i\ket{0},
+\end{equation*}
+where
+\begin{equation*}
+R_n(t,t_0)
+=\left(
+{v^{(n)}(t,t_0)}^\dagger
+C(t)v^{(n)}(t,t_0)
+\right)^{-1/2}
+\frac{\lambda^{(n)}(t_0+t/2,t_0)}
+{\lambda^{(n)}(t_0+t,t_0)}.
+\end{equation*}
+Notice that the normalization of the generalized eigenvectors $v^{(n)}(t,t_0)$ can be chosen arbitrarily, since any multiplicative factor is compensated, up to an overall phase, by $R_n(t,t_0)$.\par
 
+Then, choosing an appropriate overall phase, we can write
+\begin{align*}
+\Delta E_n^{\text{eff}}(t,t_0)
+&=(E_n-E_0)+\varepsilon_n(t,t_0),\\
+\ket{\tilde{n}(t,t_0)}
+&=\ket{n}+\sum_{m=1}^{\infty}
+\pi_{nm}(t,t_0)\ket{m}.
+\end{align*}
+It was shown in \cite{LuscherWolff1990} that, at fixed $t_0$ and for $t\to\infty$,
+\begin{equation*}
+\varepsilon_n(t,t_0)
+=\mathcal{O}\!\left(
+e^{-\Delta E_{n,\min}t/\hbar}
+\right),
+\end{equation*}
+where
+\[
+\Delta E_{n,\min}:=
+\min_{\substack{m\geq1\\m\neq n}}|E_m-E_n|.
+\]
+Furthermore, in the regime $t_0\geq t/2$, a stronger result holds \cite{Blossier2009}:
+\begin{equation*}
+\varepsilon_n(t,t_0)
+=\mathcal{O}\!\left(
+e^{-(E_{r+1}-E_n)t/\hbar}
+\right).
+\end{equation*}
+In the same regime, keeping $t-t_0$ fixed and taking $t_0\to\infty$, it also holds that
+\begin{equation*}
+\pi_{nm}(t,t_0)
+=\mathcal{O}\!\left(
+e^{-(E_{r+1}-E_n)t_0/\hbar}
+\right).
+\end{equation*}
+Notice that the latter results are particularly useful, since the suppression of the corrections is governed by the energy difference between the state we want to extract and the first state excluded from the truncated correlation matrix. Therefore, increasing the number of operators can significantly improve the convergence even if we are only interested in the first few excited states. However, increasing the number of operators also has
+some drawbacks. First of all, depending on the system
+and on the chosen family of operators, there may be an
+upper bound on the number of linearly independent
+operators (see e.g. \cite{LuscherWolff1990}).
+Furthermore, even if the operators remain linearly
+independent, the correlation matrix may become
+increasingly ill-conditioned, and the statistical
+errors on its entries may increase significantly.
+Therefore, in practice, the number of operators must
+be chosen taking into account both systematic and
+statistical errors, as well as numerical stability.
+
+
+\newpage
 \bibliographystyle{unsrt}
 \bibliography{references}
 
