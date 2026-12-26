@@ -119,6 +119,7 @@ plt.legend()
 plt.show()
 print(E0)
 P=(mat+mat.T)/2
+P=(P+P[::-1,::-1])/2
 P/=P.sum()
 pm=P.sum(axis=1)
 mask=pm>1e-6
@@ -169,3 +170,42 @@ for n in range(min(n_max,d)):
     plt.plot(xx,psi_exact(xx,n),'r-',label=f'esatta i={n}')
     plt.legend()
     plt.show()
+
+# @njit
+# def sweep_acc_tester(path,beta,mc_length):
+#     N=len(path)
+#     eps=beta/N
+#     a=0
+#     c=0
+#     for t in range(N):
+#         step=random()*mc_length*2-mc_length
+#         dS=-(path[(t+1)%N]-path[t])**2/(2*eps)+(path[(t+1)%N]-step-path[t])**2/(2*eps)-(path[t]-path[(t-1)%N])**2/(2*eps)+(path[t]+step-path[(t-1)%N])**2/(2*eps)-eps*path[t]**2/2+eps*(path[t]+step)**2/2
+#         w=np.exp(-dS)
+#         test=random()
+#         if test<w:
+#             path[t]+=step
+#             a+=1
+#             c+=1
+#         else:
+#             c+=1
+#     return a,c
+# @njit
+# def acc_tester(path_0,nmcs,beta,mc_length):
+#     a=0
+#     c=0
+#     for n in range(nmcs):
+#         da,dc=sweep_acc_tester(path_0,beta,mc_length)
+#         a+=da
+#         c+=dc
+#     return a/c
+# N=200
+# beta=10
+# mc_length=0.4
+# x=np.linspace(0,1,100)
+# y=np.empty(len(x))
+# nmcs=10000
+# for i in range(len(x)):
+#     y[i]=acc_tester(random_path(1,N),nmcs,beta,x[i])
+# plt.plot(x,y)
+# plt.plot([0,1],[0.5,0.5])
+# plt.show()
